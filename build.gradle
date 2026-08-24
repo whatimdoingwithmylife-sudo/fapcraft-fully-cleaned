@@ -1,0 +1,57 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = '1.1.0'
+group = 'com.trolmastercard.sexmod'
+archivesBaseName = 'Fapcraft-1.12.2'
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava {
+    sourceCompatibility = targetCompatibility = '1.8'
+}
+
+minecraft {
+    version = '1.12.2-14.23.5.2847'
+    runDir = 'run'
+    mappings = 'stable_39'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // GeckoLib 3.0.30 — extracted from the original mod jar (SRG-named).
+    // For compilation this works: the mod calls GeckoLib's own API methods which are
+    // readable in both SRG and MCP distributions. The jar task bundles it into the
+    // final output (self-contained, like the original).
+    compile files('libs/geckolib-bundled.jar')
+}
+
+processResources {
+    // Place resources (mcmod.info, assets/) in src/main/resources/
+}
+
+jar {
+    // Bundle GeckoLib into the final jar (self-contained distribution)
+    from(zipTree('libs/geckolib-bundled.jar')) {
+        exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
+    }
+    manifest {
+        attributes 'Implementation-Title': 'fapcraft'
+        attributes 'Implementation-Version': '1.1'
+        attributes 'Specification-Vendor': 'examplemodsareus'
+        attributes 'Specification-Title': 'examplemod'
+        attributes 'Specification-Version': '1'
+        attributes 'Implementation-Vendor': 'examplemodsareus'
+    }
+}

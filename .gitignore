@@ -1,0 +1,18 @@
+# build output
+build/
+.gradle/
+run/
+
+# ide
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+eclipse/
+
+# misc
+*.class
+*.log
+crash-reports/

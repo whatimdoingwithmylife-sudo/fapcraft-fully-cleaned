@@ -1,0 +1,117 @@
+package com.trolmastercard.sexmod.init;
+
+import com.trolmastercard.sexmod.network.BeeOpenChestPacket;
+import com.trolmastercard.sexmod.network.CancelTaskPacket;
+import com.trolmastercard.sexmod.network.CatActivateFishingPacket;
+import com.trolmastercard.sexmod.network.CatEatingDonePacket;
+import com.trolmastercard.sexmod.network.CatThrowAwayItemPacket;
+import com.trolmastercard.sexmod.network.ChangeDataParameterPacket;
+import com.trolmastercard.sexmod.network.ClaimTribePacket;
+import com.trolmastercard.sexmod.network.DownloadServerModelPacket;
+import com.trolmastercard.sexmod.network.FallTreePacket;
+import com.trolmastercard.sexmod.network.ForcePlayerGirlUpdatePacket;
+import com.trolmastercard.sexmod.network.GalathBackOffRapePacket;
+import com.trolmastercard.sexmod.network.GalathDesummonPacket;
+import com.trolmastercard.sexmod.network.GalathRapePouncePacket;
+import com.trolmastercard.sexmod.network.GetTribeUIValuesPacket;
+import com.trolmastercard.sexmod.network.InformOfOwnershipPacket;
+import com.trolmastercard.sexmod.network.MakeRichWishPacket;
+import com.trolmastercard.sexmod.network.MinePacket;
+import com.trolmastercard.sexmod.network.OpenEquipmentGuiPacket;
+import com.trolmastercard.sexmod.network.OpenGirlSelectionGuiPacket;
+import com.trolmastercard.sexmod.network.RemoveGirlPacket;
+import com.trolmastercard.sexmod.network.RemoveItemsPacket;
+import com.trolmastercard.sexmod.network.RequestRidingPacket;
+import com.trolmastercard.sexmod.network.RequestServerModelAvailabilityPacket;
+import com.trolmastercard.sexmod.network.ResetAnimationControllerPacket;
+import com.trolmastercard.sexmod.network.ResetGirlPacket;
+import com.trolmastercard.sexmod.network.SendBlocksPacket;
+import com.trolmastercard.sexmod.network.SendChatMessagePacket;
+import com.trolmastercard.sexmod.network.SendCompanionHomePacket;
+import com.trolmastercard.sexmod.network.SendEggPacket;
+import com.trolmastercard.sexmod.network.SendGirlToSexPacket;
+import com.trolmastercard.sexmod.network.SetNewHomePacket;
+import com.trolmastercard.sexmod.network.SetPlayerCamPacket;
+import com.trolmastercard.sexmod.network.SetPlayerForGirlPacket;
+import com.trolmastercard.sexmod.network.SetPlayerMovementPacket;
+import com.trolmastercard.sexmod.network.SetTribeFollowModePacket;
+import com.trolmastercard.sexmod.network.SexPromptPacket;
+import com.trolmastercard.sexmod.network.SpawnEnergyBallParticlesPacket;
+import com.trolmastercard.sexmod.network.SpawnParticlePacket;
+import com.trolmastercard.sexmod.network.StartGirlInteractionPacket;
+import com.trolmastercard.sexmod.network.StartStandingSexAnimationPacket;
+import com.trolmastercard.sexmod.network.SummonAlliePacket;
+import com.trolmastercard.sexmod.network.TeleportPlayerPacket;
+import com.trolmastercard.sexmod.network.UpdatePlayerModelPacket;
+import com.trolmastercard.sexmod.network.UpdateVelocityPacket;
+import com.trolmastercard.sexmod.network.UploadInventoryToServerPacket;
+import com.trolmastercard.sexmod.network.UploadModelStringPacket;
+import net.minecraftforge.fml.common.network.NetworkRegistry;
+import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
+import net.minecraftforge.fml.relauncher.Side;
+
+public class ModNetwork {
+   public static SimpleNetworkWrapper network;
+   private static int packetIdCounter = 0;
+
+   private static int nextPacketId() {
+      return packetIdCounter++;
+   }
+
+   public static void registerPackets() {
+      network = NetworkRegistry.INSTANCE.newSimpleChannel("sexmodchannel");
+      network.registerMessage(SendChatMessagePacket.Handler.class, SendChatMessagePacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(SendChatMessagePacket.Handler.class, SendChatMessagePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SetPlayerMovementPacket.Handler.class, SetPlayerMovementPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(TeleportPlayerPacket.Handler.class, TeleportPlayerPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SendGirlToSexPacket.Handler.class, SendGirlToSexPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SetPlayerForGirlPacket.Handler.class, SetPlayerForGirlPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(StartGirlInteractionPacket.Handler.class, StartGirlInteractionPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(ResetAnimationControllerPacket.Handler.class, ResetAnimationControllerPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(ResetAnimationControllerPacket.Handler.class, ResetAnimationControllerPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(ResetGirlPacket.Handler.class, ResetGirlPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(ChangeDataParameterPacket.Handler.class, ChangeDataParameterPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(OpenEquipmentGuiPacket.Handler.class, OpenEquipmentGuiPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SendCompanionHomePacket.Handler.class, SendCompanionHomePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SetNewHomePacket.Handler.class, SetNewHomePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(UploadInventoryToServerPacket.Handler.class, UploadInventoryToServerPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(RemoveItemsPacket.Handler.class, RemoveItemsPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SummonAlliePacket.Handler.class, SummonAlliePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(RemoveGirlPacket.Handler.class, RemoveGirlPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(MakeRichWishPacket.Handler.class, MakeRichWishPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(UpdatePlayerModelPacket.Handler.class, UpdatePlayerModelPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SexPromptPacket.Handler.class, SexPromptPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SexPromptPacket.Handler.class, SexPromptPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(StartStandingSexAnimationPacket.Handler.class, StartStandingSexAnimationPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(BeeOpenChestPacket.Handler.class, BeeOpenChestPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(CatActivateFishingPacket.Handler.class, CatActivateFishingPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(CatEatingDonePacket.Handler.class, CatEatingDonePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(CatThrowAwayItemPacket.Handler.class, CatThrowAwayItemPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(ClaimTribePacket.Handler.class, ClaimTribePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(GetTribeUIValuesPacket.Handler.class, GetTribeUIValuesPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(GetTribeUIValuesPacket.Handler.class, GetTribeUIValuesPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(SetTribeFollowModePacket.Handler.class, SetTribeFollowModePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(FallTreePacket.Handler.class, FallTreePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SendBlocksPacket.Handler.class, SendBlocksPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(SendBlocksPacket.Handler.class, SendBlocksPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(CancelTaskPacket.Handler.class, CancelTaskPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(SpawnParticlePacket.Handler.class, SpawnParticlePacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(SendEggPacket.Handler.class, SendEggPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(MinePacket.Handler.class, MinePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(OpenGirlSelectionGuiPacket.Handler.class, OpenGirlSelectionGuiPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(ForcePlayerGirlUpdatePacket.Handler.class, ForcePlayerGirlUpdatePacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(UploadModelStringPacket.Handler.class, UploadModelStringPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(GalathRapePouncePacket.Handler.class, GalathRapePouncePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(UpdateVelocityPacket.Handler.class, UpdateVelocityPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(RequestServerModelAvailabilityPacket.Handler.class, RequestServerModelAvailabilityPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(RequestServerModelAvailabilityPacket.Handler.class, RequestServerModelAvailabilityPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(DownloadServerModelPacket.Handler.class, DownloadServerModelPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(DownloadServerModelPacket.Handler.class, DownloadServerModelPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(SpawnEnergyBallParticlesPacket.Handler.class, SpawnEnergyBallParticlesPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(GalathBackOffRapePacket.Handler.class, GalathBackOffRapePacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(InformOfOwnershipPacket.Handler.class, InformOfOwnershipPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(RequestRidingPacket.Handler.class, RequestRidingPacket.class, nextPacketId(), Side.SERVER);
+      network.registerMessage(GalathDesummonPacket.Handler.class, GalathDesummonPacket.class, nextPacketId(), Side.CLIENT);
+      network.registerMessage(SetPlayerCamPacket.Handler.class, SetPlayerCamPacket.class, nextPacketId(), Side.CLIENT);
+   }
+}
