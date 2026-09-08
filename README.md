@@ -8,6 +8,10 @@ like the original, minus a pile of bugs (see CHANGELOG.md).
 
 **Adult content. 18+.**
 
+## Similar projects
+
+[Jenny-Mod-Fapcraft](https://github.com/ReverseEngineeringEnthusiasts/Jenny-Mod-Fapcraft) more features added to it + bugs fixed.
+
 ## Building
 
 Needs JDK 8, nothing else.
